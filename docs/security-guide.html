@@ -376,6 +376,53 @@ document.getElementById('dlPdfBtn').addEventListener('click', function() {
 
     <hr>
 
+    <!-- ---- Open-Source License Compliance & SBOM -------------------------------------------------------------- -->
+    <h2 id="license-compliance">Open-Source License Compliance &amp; SBOM</h2>
+
+    <p>FlowSquad maintains a complete <strong>Software Bill of Materials (SBOM)</strong>, generated at build time
+    with <code>pip-licenses</code> and archived with each release. The SBOM documents every third-party package,
+    version, and license.</p>
+
+    <p><strong>FlowSquad has zero strong-copyleft (GPL/AGPL) dependencies and zero bundled third-party proprietary binaries.</strong>
+    All third-party libraries are either permissive (MIT, Apache 2.0, BSD-family, ISC) or standard weak-copyleft
+    (LGPLv3 / MPL-2.0) components, fully documented in <a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+
+    <table>
+      <thead><tr><th>Category</th><th>Components</th><th>License Class</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Permissive</strong></td>
+          <td>Flask, SQLAlchemy, cryptography, pandas, numpy, requests, httpx, openai, anthropic, chromadb, boto3, GitPython, bandit, radon, pylint, flake8, and all others in <code>requirements.txt</code></td>
+          <td>MIT / Apache 2.0 / BSD / ISC / PSF</td>
+        </tr>
+        <tr>
+          <td><strong>Weak-copyleft (documented)</strong></td>
+          <td><code>ldap3</code> (LGPLv3), <code>psycopg2-binary</code> (LGPL), <code>pystray</code> (LGPLv3)</td>
+          <td>LGPLv3 / LGPL</td>
+        </tr>
+        <tr>
+          <td><strong>Strong-copyleft</strong></td>
+          <td>None</td>
+          <td>GPL / AGPL -- zero</td>
+        </tr>
+        <tr>
+          <td><strong>Bundled proprietary binaries</strong></td>
+          <td>None</td>
+          <td>Zero</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Optional unbundled binaries</strong> (customer-downloaded only, not shipped in installers):</p>
+    <ul>
+      <li><code>semgrep</code> (SAST scanner) &mdash; LGPL; downloaded via the Optional Binaries Downloader only when SAST is needed.</li>
+      <li><code>copilot.exe</code> (GitHub Copilot runtime) &mdash; proprietary Microsoft/GitHub binary; downloaded via the Optional Binaries Downloader only when the Copilot provider is enabled. The <code>github-copilot-sdk</code> grants an interface license, not a redistribution license for the runtime executable.</li>
+    </ul>
+
+    <p>Full SBOM (CSV) and <code>THIRD_PARTY_NOTICES.md</code> are available on request from <a href="mailto:support@flowsquad.ai">support@flowsquad.ai</a>.</p>
+
+    <hr>
+
     <!-- ---- Hardening Checklist -------------------------------------------------------------- -->
     <h2 id="hardening-checklist">Security Hardening Checklist</h2>
 

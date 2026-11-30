@@ -1543,7 +1543,75 @@ icacls "%LOCALAPPDATA%\FlowSquad\flowsquad_engine.db" /grant:r "$env:USERNAME:(R
     <hr />
 
     <!-- ======================================================= -->
-    <h2 id="troubleshooting">12. Troubleshooting: Installation &amp; Startup</h2>
+    <h2 id="optional-binaries">12. Optional Binaries: SAST (semgrep) &amp; GitHub Copilot</h2>
+
+    <p>FlowSquad installers intentionally do <strong>not</strong> bundle two third-party binaries, to avoid
+    LGPL redistribution obligations (semgrep) and Microsoft/GitHub proprietary redistribution restrictions
+    (copilot.exe). These are optional and only required if you use the corresponding feature:</p>
+
+    <table>
+      <thead><tr><th>Feature</th><th>Binary</th><th>License</th><th>Required?</th></tr></thead>
+      <tbody>
+        <tr><td>SAST / code security scanning</td><td><code>semgrep</code> (<code>semgrep.exe</code>)</td><td>LGPL</td><td>Optional &mdash; scanner falls back to built-in regex if absent</td></tr>
+        <tr><td>GitHub Copilot LLM provider</td><td><code>copilot</code> (<code>copilot.exe</code>)</td><td>Proprietary (Microsoft/GitHub)</td><td>Optional &mdash; only needed to enable the Copilot provider</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Downloading the binaries</h3>
+    <p>Run the Optional Binaries Downloader, shipped alongside your installer:</p>
+
+    <pre><code># Windows (Command Prompt / Batch)
+.\Installers\binaries-downloader\download-binaries.bat both
+
+# Linux (standalone)
+./Installers/binaries-downloader/download-binaries.sh both /opt/flowsquad</code></pre>
+
+    <p>The downloader prompts for the FlowSquad installation directory (auto-detected where possible),
+    downloads the selected binary, and places it next to <code>FlowSquad.exe</code> / <code>flowsquad</code>:</p>
+
+    <ul>
+      <li><code>semgrep_env/</code> &mdash; persistent isolated Python virtualenv picked up automatically by <code>SecurityScanner</code>; also honored via <code>SEMGREP_BIN</code> environment variable</li>
+      <li><code>copilot.exe</code> &mdash; picked up automatically by the GitHub Copilot provider; also honored via <code>COPILOT_CLI_PATH</code> environment variable</li>
+    </ul>
+
+    <h3>Air-gapped / offline deployments</h3>
+    <p>Run the downloader on an internet-connected machine, copy the resulting <code>semgrep_env/</code>
+    directory and/or <code>copilot.exe</code> to the target machine via USB or internal transfer, then place
+    them next to the FlowSquad binary. No internet is required at runtime once the binaries are in place.</p>
+
+    <h3>Docker</h3>
+    <p>For Docker deployments, the optional binaries must be downloaded <strong>on the host</strong> (or in a temporary container with Python) and placed in the persistent <code>/data</code> volume before starting FlowSquad. The FlowSquad runtime image does not include Python.</p>
+
+    <h4>Option 1: Run on host (if Python 3.10+ is installed)</h4>
+    <pre><code># Linux/macOS host
+./Installers/binaries-downloader/download-binaries.sh both /host/path/to/flowsquad-data
+
+# Windows host (Command Prompt)
+.\Installers\binaries-downloader\download-binaries.bat both "C:\path\to\flowsquad-data"</code></pre>
+
+    <h4>Option 2: Run in a temporary Python container (no host Python required)</h4>
+    <pre><code># Download both semgrep and copilot into the Docker volume
+docker run --rm \
+  -v flowsquad-data:/data \
+  python:3.12-slim \
+  bash -c "
+    pip install github-copilot-sdk==1.0.35 semgrep -q &&
+    python -m copilot download-runtime &&
+    # Copilot binary
+    cp /root/.cache/github-copilot-sdk/cli/*/prebuilds/*/copilot-runtime /data/copilot &&
+    # Semgrep virtualenv
+    mkdir -p /data/semgrep_env &&
+    pip install --target=/data/semgrep_env semgrep
+  "</code></pre>
+
+    <p>FlowSquad automatically detects <code>/data/semgrep_env/bin/semgrep</code> and <code>/data/copilot</code> and retains them across container updates.</p>
+
+    <p>After placing the binaries, <strong>restart FlowSquad</strong> so it picks them up.</p>
+
+    <hr />
+
+    <!-- ======================================================= -->
+    <h2 id="troubleshooting">13. Troubleshooting: Installation &amp; Startup</h2>
 
     <h3>Windows: Script Won't Run</h3>
     <p>Batch and CMD files run directly on Windows without any additional configuration. If <code>deploy.cmd</code> or <code>Start-FlowSquad.bat</code> does not start, ensure you are running it from a Command Prompt opened in the same folder as the script, or double-click the file directly in Windows Explorer. Do not move the scripts outside the extraction folder.</p>

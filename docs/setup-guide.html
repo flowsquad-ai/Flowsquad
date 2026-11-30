@@ -303,6 +303,7 @@ EXIT;</code></pre>
         <tr><td><strong>Azure OpenAI</strong></td><td>Your Azure deployment (GPT-4o, GPT-4-turbo, etc.)</td><td>Azure subscription + OpenAI resource deployed in Azure AI Foundry</td><td>Required for enterprise Azure EA agreements and data residency.</td></tr>
         <tr><td><strong>AWS Bedrock</strong></td><td>Claude, Llama, Titan, Nova (any enabled in your account)</td><td>AWS account with Bedrock enabled in your region</td><td>IAM role supported &mdash; no static API key required. Best for AWS-native deployments.</td></tr>
         <tr><td><strong>GitHub Models</strong></td><td>GPT-4o, GPT-4o-mini, Claude 3.5 Sonnet, Llama 3.1</td><td>GitHub Personal Access Token with Models access</td><td>Free tier available. Useful for evaluation and CI/CD automation.</td></tr>
+        <tr><td><strong>GitHub Copilot</strong></td><td>GPT-4o, Claude via Copilot</td><td>GitHub PAT + <code>copilot.exe</code> runtime binary <strong>(download via Optional Binaries Downloader first)</strong></td><td>Requires <code>copilot.exe</code> binary (not bundled). Run <code>download-binaries.sh copilot</code> or <code>download-binaries.bat copilot</code>. See <a href="/docs/install-guide#optional-binaries">install guide</a>.</td></tr>
         <tr><td><strong>Ollama</strong></td><td>Llama 3, Mistral, Code Llama, and any locally pulled model</td><td>Ollama server running locally or on a reachable host</td><td>Fully offline &mdash; suitable for air-gapped deployments.</td></tr>
       </tbody>
     </table></div>
@@ -337,6 +338,17 @@ EXIT;</code></pre>
         <tr><td><strong>Enrollment required</strong></td><td>Your GitHub account must be enrolled in the <a href="https://github.com/marketplace?type=models" target="_blank">GitHub Models marketplace</a> (free). Enterprise-managed user (EMU) accounts cannot access GitHub Models &mdash; use a personal GitHub account.</td></tr>
       </tbody>
     </table></div>
+
+    <div class="note">
+      <strong>GitHub Copilot provider (separate from GitHub Models):</strong> If you intend to use the
+      <strong>GitHub Copilot</strong> LLM provider (distinct from GitHub Models above), the native
+      <code>copilot.exe</code> runtime binary is required. It is <strong>not bundled</strong> in the FlowSquad
+      installer due to Microsoft/GitHub redistribution restrictions. Download it via the Optional Binaries
+      Downloader (<code>download-binaries.bat</code> on Windows, <code>download-binaries.sh</code> on Linux)
+      and place it next to <code>FlowSquad.exe</code> / <code>flowsquad</code>, or set the
+      <code>COPILOT_CLI_PATH</code> environment variable to point at it. Without <code>copilot.exe</code>, the
+      Copilot provider reports "components are not available" but all other providers continue to work normally.
+    </div>
 
     <h3>Fields &mdash; Anthropic Claude</h3>
     <div class="table-wrap"><table>
